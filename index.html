@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07030d">
-  <meta name="description" content="愿你牵挂的人，这个冬天都好。送给你一场粉色星光的圣诞奇迹。">
+  <meta name="description" content="赵慧娟，天天nb。送给你一场星空、粒子圣诞树与原创节拍的圣诞奇迹。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Merry Christmas · 给特别的你">
-  <meta property="og:description" content="愿这个冬天的温柔，也有一份属于你。">
+  <meta property="og:description" content="粉色星空汇聚成树，爆散、时停，再由星光履带重新点亮。">
   <meta property="og:locale" content="zh_CN">
   <title>Merry Christmas · 给特别的你</title>
   <style>
@@ -116,19 +116,10 @@
       margin: 0;
       color: rgba(255, 241, 251, .88);
       font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
-      font-size: clamp(14px, 1.35vw, 17px);
-      letter-spacing: .13em;
-      line-height: 2.15;
-    }
-
-    .message .english {
-      margin-top: 12px;
-      color: rgba(255, 205, 241, .76);
-      font-family: Georgia, serif;
-      font-size: 14px;
-      font-style: italic;
-      letter-spacing: .01em;
-      line-height: 1.5;
+      font-size: clamp(20px, 2.3vw, 30px);
+      letter-spacing: .12em;
+      line-height: 1.8;
+      text-shadow: 0 0 20px rgba(255, 105, 217, .55);
     }
 
     .replay {
@@ -170,6 +161,50 @@
       text-shadow: 0 0 12px #ff69d3;
     }
 
+    .audio-hint {
+      position: fixed;
+      z-index: 3;
+      bottom: max(82px, calc(env(safe-area-inset-bottom) + 82px));
+      left: 50%;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      margin: 0;
+      transform: translateX(-50%);
+      color: rgba(255, 215, 246, .56);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .freeze-label {
+      position: fixed;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: max-content;
+      transform: translate(-50%, -50%);
+      color: rgba(255, 234, 250, .88);
+      font-family: Georgia, serif;
+      font-size: clamp(12px, 1.5vw, 17px);
+      letter-spacing: .42em;
+      text-shadow: 0 0 24px #ff55d2;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+
+    .freeze-label.visible { opacity: 1; }
+
+    .freeze-label span {
+      display: block;
+      margin-top: 9px;
+      font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+      font-size: 12px;
+      letter-spacing: .22em;
+      text-align: center;
+    }
+
     .shade {
       position: fixed;
       z-index: 1;
@@ -200,20 +235,20 @@
 
       .message.visible { transform: translate3d(0, 0, 0); }
       .message h1 { margin-bottom: 6px; font-size: 36px; }
-      .message p { font-size: 13px; line-height: 1.85; }
-      .message .english { margin-top: 5px; font-size: 12px; }
+      .message p { font-size: 22px; line-height: 1.7; }
       .replay { bottom: max(20px, env(safe-area-inset-bottom)); }
+      .audio-hint { bottom: max(72px, calc(env(safe-area-inset-bottom) + 72px)); }
+      .freeze-label { top: 70%; }
     }
 
     @media (max-height: 620px) and (min-width: 761px) {
       .message h1 { margin-bottom: 8px; font-size: 38px; }
-      .message p { font-size: 13px; line-height: 1.8; }
-      .message .english { margin-top: 7px; }
+      .message p { font-size: 21px; line-height: 1.7; }
       .replay { bottom: 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .message, .code, .replay { transition-duration: .01ms; }
+      .message, .code, .replay, .freeze-label { transition-duration: .01ms; }
     }
   </style>
 </head>
@@ -223,24 +258,27 @@
   <aside class="code" aria-hidden="true">
     <div class="code-title"><span>noel.js</span><span id="clock">00.0 s</span></div>
     <div class="code-comment" id="code-comment">// 穿越星门</div>
-    <div class="code-line"><b>01</b> const portal = <i>crossGate</i>(t);</div>
-    <div class="code-line"><b>02</b> const gift = <i>openGift</i>(t);</div>
-    <div class="code-line"><b>03</b> const pine = <i>formTree</i>(t);</div>
-    <div class="code-line"><b>04</b> const flakes = <i>unwrapGift</i>(t);</div>
-    <div class="code-line"><b>05</b> const heart = <i>lightHeart</i>(t);</div>
+    <div class="code-line"><b>01</b> const cosmos = <i>crossGate</i>(t);</div>
+    <div class="code-line"><b>02</b> const pine = <i>formTree</i>(t);</div>
+    <div class="code-line"><b>03</b> const pause = <i>freezeTime</i>(t);</div>
+    <div class="code-line"><b>04</b> const shards = <i>reform</i>(t);</div>
+    <div class="code-line"><b>05</b> const ribbon = <i>wrapStarlight</i>(t);</div>
   </aside>
   <main class="message" id="message">
     <h1>Merry Christmas</h1>
-    <p>愿你牵挂的人，这个冬天都好。<br>替他们许愿的时候，<br>记得给自己也留一个。</p>
-    <p class="english">May this winter be kind to you, too.</p>
+    <p>赵慧娟，天天nb</p>
   </main>
-  <button class="replay" id="replay" type="button"><span aria-hidden="true">✦</span> 再看一次这场星光</button>
+  <div class="freeze-label" id="freeze-label">TIME / STOP<span>每一颗星光都为你停留</span></div>
+  <p class="audio-hint" id="audio-hint">点下方按钮，从头播放并开启原创节拍 BGM</p>
+  <button class="replay" id="replay" type="button"><span aria-hidden="true">♫</span> 播放动画与原创 BGM</button>
   <script>
     (() => {
       const canvas = document.querySelector("#scene");
       const ctx = canvas.getContext("2d", { alpha: false });
       const message = document.querySelector("#message");
       const replay = document.querySelector("#replay");
+      const freezeLabel = document.querySelector("#freeze-label");
+      const audioHint = document.querySelector("#audio-hint");
       const clock = document.querySelector("#clock");
       const codeComment = document.querySelector("#code-comment");
       const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -265,6 +303,9 @@
       let lastPointer = null;
       let pointerMoved = false;
       let animationFrame = 0;
+      let audioContext = null;
+      let masterGain = null;
+      let voices = [];
 
       const random = (min, max) => min + Math.random() * (max - min);
       const clamp = value => Math.max(0, Math.min(1, value));
@@ -302,10 +343,16 @@
           const ringScale = [.72, .88, 1.03][ring];
           const sourceAngle = random(0, Math.PI * 2);
           const sourceRadius = ringScale * random(.91, 1.04);
+          const burstAngle = random(0, Math.PI * 2);
+          const burstElevation = random(-.8, .8);
+          const burstDistance = treeHeight * random(.48, 1.08);
           particles.push({
             x: Math.cos(angle) * radius,
             y: (progress - .5) * treeHeight,
             z: Math.sin(angle) * radius * .72,
+            bx: Math.cos(burstAngle) * Math.cos(burstElevation) * burstDistance,
+            by: Math.sin(burstElevation) * burstDistance,
+            bz: Math.sin(burstAngle) * Math.cos(burstElevation) * burstDistance,
             sx: Math.cos(sourceAngle) * portalX * sourceRadius,
             sy: Math.sin(sourceAngle) * portalY * sourceRadius,
             sz: random(-22, 22),
@@ -323,10 +370,16 @@
           const radius = treeRadius * progress * random(.78, 1.02);
           const sourceAngle = random(0, Math.PI * 2);
           const sourceRadius = random(.7, 1.1);
+          const burstAngle = random(0, Math.PI * 2);
+          const burstElevation = random(-.8, .8);
+          const burstDistance = treeHeight * random(.55, 1.25);
           shards.push({
             x: Math.cos(angle) * radius,
             y: (progress - .5) * treeHeight,
             z: Math.sin(angle) * radius * .72,
+            bx: Math.cos(burstAngle) * Math.cos(burstElevation) * burstDistance,
+            by: Math.sin(burstElevation) * burstDistance,
+            bz: Math.sin(burstAngle) * Math.cos(burstElevation) * burstDistance,
             sx: Math.cos(sourceAngle) * portalX * sourceRadius,
             sy: Math.sin(sourceAngle) * portalY * sourceRadius,
             sz: random(-28, 28),
@@ -502,44 +555,74 @@
         ctx.shadowBlur = 0;
       }
 
-      function getTransition(elapsed) {
-        return smooth((elapsed - 2.65) / 3.75);
+      function particlePosition(particle, elapsed) {
+        if (elapsed < 1.8) {
+          return { x: particle.sx, y: particle.sy, z: particle.sz };
+        }
+        if (elapsed < 6.45) {
+          const gather = smooth((elapsed - 1.8) / 3.35);
+          return {
+            x: particle.sx + (particle.x - particle.sx) * gather,
+            y: particle.sy + (particle.y - particle.sy) * gather,
+            z: particle.sz + (particle.z - particle.sz) * gather
+          };
+        }
+        if (elapsed < 7.4) {
+          const scatter = smooth((elapsed - 6.45) / .95);
+          return {
+            x: particle.x + (particle.bx - particle.x) * scatter,
+            y: particle.y + (particle.by - particle.y) * scatter,
+            z: particle.z + (particle.bz - particle.z) * scatter
+          };
+        }
+        if (elapsed < 9.35) {
+          return { x: particle.bx, y: particle.by, z: particle.bz };
+        }
+        if (elapsed < 12.5) {
+          const reform = smooth((elapsed - 9.35) / 3.15);
+          return {
+            x: particle.bx + (particle.x - particle.bx) * reform,
+            y: particle.by + (particle.y - particle.by) * reform,
+            z: particle.bz + (particle.z - particle.bz) * reform
+          };
+        }
+        return { x: particle.x, y: particle.y, z: particle.z };
       }
 
-      function drawTree(time, elapsed, assemble) {
+      function drawTree(time, elapsed) {
         const focal = treeHeight * 2.4;
-        const rotation = time * .00017 + rotationOffset;
+        const frozen = elapsed >= 7.4 && elapsed < 9.35;
+        const visualTime = frozen ? startTime + 7400 : time;
+        const rotation = visualTime * .00017 + rotationOffset;
+        const zoomIn = smooth((elapsed - 7.05) / .35);
+        const zoomOut = smooth((elapsed - 9.25) / .55);
+        const zoom = 1 + .82 * zoomIn * (1 - zoomOut);
         const rendered = [];
 
         for (const particle of particles) {
-          const swirl = (1 - assemble) * Math.sin(assemble * Math.PI * 4 + particle.phase) * treeHeight * .09;
-          const x = particle.sx + (particle.x - particle.sx) * assemble + Math.cos(particle.phase + assemble * 9) * swirl;
-          const y = particle.sy + (particle.y - particle.sy) * assemble + Math.sin(particle.phase + assemble * 9) * swirl * .55;
-          const z = particle.sz + (particle.z - particle.sz) * assemble;
-          rendered.push({ particle, point: project(x, y, z, rotation, focal), kind: "dust" });
+          const position = particlePosition(particle, elapsed);
+          rendered.push({ particle, point: project(position.x, position.y, position.z, rotation, focal), kind: "dust" });
         }
         for (const shard of shards) {
-          const swirl = (1 - assemble) * Math.sin(assemble * Math.PI * 4 + shard.phase) * treeHeight * .12;
-          const x = shard.sx + (shard.x - shard.sx) * assemble + Math.cos(shard.phase + assemble * 8) * swirl;
-          const y = shard.sy + (shard.y - shard.sy) * assemble + Math.sin(shard.phase + assemble * 8) * swirl * .6;
-          const z = shard.sz + (shard.z - shard.sz) * assemble;
-          rendered.push({ particle: shard, point: project(x, y, z, rotation, focal), kind: "shard" });
+          const position = particlePosition(shard, elapsed);
+          rendered.push({ particle: shard, point: project(position.x, position.y, position.z, rotation, focal), kind: "shard" });
         }
         rendered.sort((a, b) => a.point.z - b.point.z);
 
         for (const item of rendered) {
           const { particle, point } = item;
-          const brightness = .42 + .58 * (.5 + .5 * Math.sin(time * .004 + particle.phase));
-          const settling = .55 + assemble * .45;
+          const x = centerX + (point.x - centerX) * zoom;
+          const y = centerY + (point.y - centerY) * zoom;
+          const brightness = .42 + .58 * (.5 + .5 * Math.sin(visualTime * .004 + particle.phase));
           if (item.kind === "shard") {
             drawShard(
-              point.x, point.y, particle.size * point.scale * (1 - assemble * .12),
-              particle.angle + time * .0008 * (1 - assemble * .45),
-              particle.color, (.42 + assemble * .55) * brightness, time
+              x, y, particle.size * point.scale * zoom,
+              particle.angle + visualTime * .0008,
+              particle.color, .42 + .55 * brightness, visualTime
             );
             continue;
           }
-          ctx.globalAlpha = (.22 + .62 * brightness) * settling;
+          ctx.globalAlpha = .22 + .68 * brightness;
           ctx.fillStyle = particle.color;
           if (particle.glow) {
             ctx.shadowColor = particle.color;
@@ -548,47 +631,113 @@
             ctx.shadowBlur = 0;
           }
           ctx.beginPath();
-          ctx.arc(point.x, point.y, particle.size * point.scale * (1 + brightness * .28), 0, Math.PI * 2);
+          ctx.arc(x, y, particle.size * point.scale * zoom * (1 + brightness * .28), 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
 
+        const treeVisibility = elapsed < 6.45
+          ? smooth((elapsed - 1.8) / 3.35)
+          : elapsed < 7.4
+            ? 1 - smooth((elapsed - 6.45) / .95)
+            : elapsed < 9.35
+              ? 0
+              : elapsed < 12.5
+                ? smooth((elapsed - 9.35) / 3.15)
+                : 1;
         const top = project(0, -treeHeight * .53, 0, rotation, focal);
-        const heartScale = .9 + .12 * Math.sin(time * .004);
-        drawHeart(top.x, top.y - 7, heartScale, time, assemble);
-
-        if (assemble > .62) {
-          const spiralAlpha = clamp((assemble - .62) / .3);
-          ctx.save();
-          ctx.globalCompositeOperation = "lighter";
-          for (let i = 0; i < 210; i++) {
-            const progress = i / 210;
-            const angle = progress * Math.PI * 15 + time * .0004;
-            const radius = treeRadius * progress * .94;
-            const point = project(Math.cos(angle) * radius, (progress - .5) * treeHeight, Math.sin(angle) * radius * .72, rotation, focal);
-            const shine = .35 + .65 * (.5 + .5 * Math.sin(time * .005 + i * .12));
-            ctx.globalAlpha = spiralAlpha * shine;
-            ctx.fillStyle = i % 7 === 0 ? "#fff5fd" : "#ff9ce8";
-            ctx.shadowColor = "#ff70da";
-            ctx.shadowBlur = 9;
-            ctx.beginPath();
-            ctx.arc(point.x, point.y, i % 7 === 0 ? 2 : 1.1, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-          ctx.globalAlpha = 1;
-          ctx.shadowBlur = 0;
-        }
+        drawHeart(top.x, top.y - 7, .9 + .12 * Math.sin(visualTime * .004), visualTime, treeVisibility);
       }
 
-      function drawSnow(time, focal) {
+      function drawExplosion(time, elapsed) {
+        if (elapsed < 6.45 || elapsed > 7.5) return;
+        const progress = clamp((elapsed - 6.45) / 1.05);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = (1 - progress) * .75;
+        ctx.strokeStyle = "#ff88e1";
+        ctx.shadowColor = "#ff56d5";
+        ctx.shadowBlur = 24;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(centerX, centerY, treeRadius * (.25 + progress * 1.45), treeHeight * (.12 + progress * .7), 0, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let i = 0; i < 48; i++) {
+          const angle = i / 48 * Math.PI * 2;
+          const inner = treeHeight * (.16 + progress * .3);
+          const outer = treeHeight * (.32 + progress * .9);
+          ctx.globalAlpha = (1 - progress) * (.2 + (i % 4) * .07);
+          ctx.lineWidth = i % 6 === 0 ? 1.8 : .7;
+          ctx.beginPath();
+          ctx.moveTo(centerX + Math.cos(angle) * inner, centerY + Math.sin(angle) * inner);
+          ctx.lineTo(centerX + Math.cos(angle) * outer, centerY + Math.sin(angle) * outer);
+          ctx.stroke();
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+      }
+
+      function drawRibbon(time, elapsed) {
+        const growth = smooth((elapsed - 12.25) / 3.05);
+        if (growth <= 0) return;
+        const focal = treeHeight * 2.4;
+        const rotation = time * .00017 + rotationOffset;
+        const points = [];
+        const count = 300;
+        for (let i = 0; i <= count * growth; i++) {
+          const progress = i / count;
+          const treeProgress = 1 - progress;
+          const angle = progress * Math.PI * 18 + time * .0007;
+          const radius = treeRadius * treeProgress * .96;
+          points.push(project(Math.cos(angle) * radius, (treeProgress - .5) * treeHeight, Math.sin(angle) * radius * .72, rotation, focal));
+        }
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.globalAlpha = .9;
+        ctx.strokeStyle = "#ff8be3";
+        ctx.shadowColor = "#ff56d5";
+        ctx.shadowBlur = 19;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        points.forEach((point, index) => {
+          if (index === 0) ctx.moveTo(point.x, point.y);
+          else ctx.lineTo(point.x, point.y);
+        });
+        ctx.stroke();
+        ctx.shadowColor = "#fff0fc";
+        ctx.shadowBlur = 13;
+        ctx.strokeStyle = "rgba(255, 242, 253, .82)";
+        ctx.lineWidth = .65;
+        ctx.stroke();
+
+        for (let i = 0; i < points.length; i += 2) {
+          const point = points[i];
+          const shine = .45 + .55 * (.5 + .5 * Math.sin(time * .004 + i * .19));
+          ctx.globalAlpha = shine;
+          ctx.fillStyle = i % 9 === 0 ? "#fff8ff" : "#ff9ce8";
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, i % 9 === 0 ? 2.1 : 1.15, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+      }
+
+      function drawSnow(time, focal, frozen) {
         for (const flake of snow) {
-          flake.y += flake.speed * (reduceMotion ? .3 : 1);
-          flake.x += flake.drift + Math.sin(time * .0007 + flake.y * .01) * .12;
-          if (flake.y > height * .85) {
-            flake.y = -height * .6;
-            flake.x = random(-width * .58, width * .58);
+          if (!frozen) {
+            flake.y += flake.speed * (reduceMotion ? .3 : 1);
+            flake.x += flake.drift + Math.sin(time * .0007 + flake.y * .01) * .12;
+            if (flake.y > height * .85) {
+              flake.y = -height * .6;
+              flake.x = random(-width * .58, width * .58);
+            }
           }
           const perspective = focal / (focal - flake.z);
           ctx.globalAlpha = flake.alpha;
@@ -600,14 +749,16 @@
         ctx.globalAlpha = 1;
       }
 
-      function drawSparks() {
-        sparks = sparks.filter(spark => spark.life > 0);
+      function drawSparks(frozen) {
+        if (!frozen) sparks = sparks.filter(spark => spark.life > 0);
         for (const spark of sparks) {
-          spark.x += spark.vx;
-          spark.y += spark.vy;
-          spark.vx *= .986;
-          spark.vy = spark.vy * .986 + .008;
-          spark.life -= 1;
+          if (!frozen) {
+            spark.x += spark.vx;
+            spark.y += spark.vy;
+            spark.vx *= .986;
+            spark.vy = spark.vy * .986 + .008;
+            spark.life -= 1;
+          }
           ctx.globalAlpha = Math.min(1, spark.life / 24);
           ctx.fillStyle = spark.color;
           ctx.shadowColor = spark.color;
@@ -635,25 +786,113 @@
         }
       }
 
+      function playTone(frequency, start, duration, volume, wave = "sine") {
+        const oscillator = audioContext.createOscillator();
+        const envelope = audioContext.createGain();
+        oscillator.type = wave;
+        oscillator.frequency.setValueAtTime(frequency, start);
+        envelope.gain.setValueAtTime(.0001, start);
+        envelope.gain.exponentialRampToValueAtTime(volume, start + .025);
+        envelope.gain.exponentialRampToValueAtTime(.0001, start + duration);
+        oscillator.connect(envelope);
+        envelope.connect(masterGain);
+        oscillator.start(start);
+        oscillator.stop(start + duration + .04);
+        voices.push({ oscillator, stopAt: start + duration + .04 });
+      }
+
+      function stopMusic() {
+        if (!audioContext) return;
+        const now = audioContext.currentTime;
+        for (const voice of voices) {
+          if (voice.stopAt > now) voice.oscillator.stop(now + .01);
+        }
+        voices = [];
+      }
+
+      function scheduleMusic() {
+        stopMusic();
+        const beat = .5;
+        const start = audioContext.currentTime + .12;
+        const chords = [
+          [130.81, 164.81, 196],
+          [110, 130.81, 164.81],
+          [87.31, 110, 130.81],
+          [98, 123.47, 146.83]
+        ];
+        for (let bar = 0; bar < 5; bar++) {
+          const at = start + bar * beat * 4;
+          const duration = Math.min(beat * 4, 18 - bar * beat * 4);
+          for (const frequency of chords[bar % chords.length]) {
+            playTone(frequency, at, duration, .012);
+          }
+        }
+
+        const bass = [65.41, 55, 43.65, 49];
+        const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
+        const accents = new Map([[4, 1046.5], [13, 1318.5], [15, 1568], [19, 1174.7], [25, 1318.5], [31, 1568]]);
+        for (let step = 0; step < 36; step++) {
+          const at = start + step * beat;
+          if (step % 4 === 0) playTone(bass[(step / 4) % bass.length], at, .34, .055, "triangle");
+          playTone(melody[step % melody.length], at + .07, .23, step % 2 ? .018 : .032, "sine");
+          if (accents.has(step)) playTone(accents.get(step), at, .72, .07, "sine");
+        }
+      }
+
+      function restartWithMusic() {
+        message.classList.remove("visible");
+        freezeLabel.classList.remove("visible");
+        sparks = [];
+        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextConstructor) {
+          startTime = performance.now();
+          audioHint.textContent = "浏览器不支持音频，动画仍会完整播放";
+          return;
+        }
+        if (!audioContext) {
+          audioContext = new AudioContextConstructor();
+          masterGain = audioContext.createGain();
+          masterGain.gain.setValueAtTime(.72, audioContext.currentTime);
+          masterGain.connect(audioContext.destination);
+        }
+        audioContext.resume().then(() => {
+          startTime = performance.now();
+          scheduleMusic();
+          replay.innerHTML = '<span aria-hidden="true">♫</span> 重播动画与原创 BGM';
+          audioHint.textContent = "原创节拍已开启 · 点击可从头重播";
+        }).catch(error => {
+          audioHint.textContent = "声音未能启动，请再点一次播放";
+          console.error("Could not start the Christmas soundtrack", error);
+        });
+      }
+
       function animate(now) {
-        const elapsed = (now - startTime) / 1000;
-        const assemble = getTransition(elapsed);
-        const portalAlpha = 1 - smooth((elapsed - 2.5) / 2.3);
+        const elapsed = Math.max(0, (now - startTime) / 1000);
+        const frozen = elapsed >= 7.4 && elapsed < 9.35;
+        const visualTime = frozen ? startTime + 7400 : now;
+        const portalAlpha = 1 - smooth((elapsed - 1.8) / 2.2);
         const focal = treeHeight * 2.4;
 
         clock.textContent = `${elapsed.toFixed(1)} s`;
-        codeComment.textContent = elapsed < 2.7
+        codeComment.textContent = elapsed < 1.8
           ? "// 穿越星门"
-          : elapsed < 6.4
+          : elapsed < 6.45
             ? "// 把星光，拼成一棵树"
-            : "// 愿这个冬天温柔以待";
-        message.classList.toggle("visible", assemble > .98);
+            : elapsed < 9.35
+              ? "// 时停：放大每一颗粒子"
+              : elapsed < 15.5
+                ? "// 星光履带，重新点亮"
+                : "// 赵慧娟，天天 nb";
+        freezeLabel.classList.toggle("visible", frozen);
+        message.classList.toggle("visible", elapsed >= 15.5);
 
-        drawBackground(now);
-        drawPortal(now, portalAlpha);
-        drawTree(now, elapsed, assemble);
-        drawSnow(now, focal);
-        drawSparks();
+        drawBackground(visualTime);
+        drawPortal(visualTime, portalAlpha);
+        drawExplosion(now, elapsed);
+        drawTree(visualTime, elapsed);
+        drawRibbon(visualTime, elapsed);
+        drawSnow(visualTime, focal, frozen);
+        drawSparks(frozen);
         animationFrame = requestAnimationFrame(animate);
       }
 
@@ -682,12 +921,7 @@
 
       canvas.addEventListener("pointerup", releasePointer);
       canvas.addEventListener("pointercancel", () => { dragging = false; lastPointer = null; });
-      replay.addEventListener("click", () => {
-        startTime = performance.now();
-        message.classList.remove("visible");
-        sparks = [];
-        addBurst(centerX, centerY);
-      });
+      replay.addEventListener("click", restartWithMusic);
       window.addEventListener("resize", resize);
       resize();
       animationFrame = requestAnimationFrame(animate);
