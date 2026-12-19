@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131c">
+  <meta name="description" content="一场冬夜粒子：闪烁灯饰、飘落的雪花，还有轻触屏幕就亮起的星光。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="圣诞快乐 · 一场冬夜粒子">
+  <meta property="og:description" content="愿每一份温柔，都有回响。轻触屏幕，让冬夜亮起。">
+  <meta property="og:locale" content="zh_CN">
+  <title>圣诞快乐 · 一场冬夜粒子</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #07131c;
+      color: #f7f3e9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 57%, rgba(12, 65, 57, .25), transparent 40%),
+        radial-gradient(ellipse at 50% 100%, #10262c, #07131c 68%);
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(36px, 8vh, 78px) 20px 34px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .intro { max-width: 560px; }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: #d3b77b;
+      font-size: 11px;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+      font-size: clamp(32px, 6vw, 54px);
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-indent: .16em;
+      text-shadow: 0 0 28px rgba(238, 204, 132, .18);
+    }
+
+    .subtitle {
+      margin: 15px 0 0;
+      color: rgba(235, 239, 230, .63);
+      font-size: 13px;
+      letter-spacing: .18em;
+    }
+
+    .hint {
+      position: fixed;
+      z-index: 1;
+      right: 0;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      left: 0;
+      margin: 0;
+      color: rgba(235, 239, 230, .48);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    @media (max-height: 650px) {
+      .content { padding-top: 24px; }
+      .subtitle { margin-top: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-label="闪烁着灯光的粒子圣诞树与飘落的雪花"></canvas>
+  <main class="content">
+    <div class="intro">
+      <p class="eyebrow">A little winter magic</p>
+      <h1>圣诞快乐</h1>
+      <p class="subtitle">愿每一份温柔，都有回响</p>
+    </div>
+  </main>
+  <p class="hint">轻触屏幕，让冬夜亮起 ✦</p>
+  <script>
+    (() => {
+      const canvas = document.querySelector("#scene");
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const colors = ["#f5d487", "#d9eee0", "#e89c79", "#a9d8bd", "#f7e7b0"];
+      let width = 0;
+      let height = 0;
+      let scale = 1;
+      let tree = [];
+      let snow = [];
+      let sparks = [];
+      let frame = 0;
+
+      const random = (min, max) => min + Math.random() * (max - min);
+
+      function resize() {
+        scale = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+        const treeHeight = Math.min(height * .53, width * .72, 440);
+        const treeWidth = treeHeight * .72;
+        const centerX = width / 2;
+        const baseY = Math.min(height * .83, height - 50);
+        tree = [];
+
+        const count = Math.round(treeHeight * 1.05);
+        for (let i = 0; i < count; i++) {
+          const progress = random(.035, .98);
+          const angle = random(0, Math.PI * 2);
+          const radius = progress * treeWidth * .5;
+          tree.push({
+            x: centerX + Math.cos(angle) * radius,
+            y: baseY - progress * treeHeight + random(-3, 3),
+            size: random(.7, 2.2),
+            phase: random(0, Math.PI * 2),
+            color: Math.random() < .72 ? "#b9d9c2" : "#6eaa88"
+          });
+        }
+
+        const garlandCount = Math.round(treeHeight * .5);
+        for (let i = 0; i < garlandCount; i++) {
+          const progress = i / garlandCount;
+          const angle = progress * Math.PI * 8;
+          const radius = progress * treeWidth * .48;
+          tree.push({
+            x: centerX + Math.cos(angle) * radius,
+            y: baseY - progress * treeHeight,
+            size: random(1.3, 2.7),
+            phase: random(0, Math.PI * 2),
+            color: colors[Math.floor(Math.random() * colors.length)],
+            garland: true
+          });
+        }
+
+        snow = Array.from({ length: Math.round(width * height / 8500) }, () => ({
+          x: random(0, width),
+          y: random(0, height),
+          radius: random(.6, 2),
+          speed: random(.25, 1.1),
+          drift: random(-.28, .28),
+          alpha: random(.2, .75)
+        }));
+      }
+
+      function drawStar(x, y, radius, rotation) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? radius : radius * .43;
+          const angle = -Math.PI / 2 + i * Math.PI / 5;
+          const px = Math.cos(angle) * r;
+          const py = Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.shadowColor = "#f4d781";
+        ctx.shadowBlur = 22;
+        ctx.fillStyle = "#ffe6a1";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate() {
+        frame += 1;
+        ctx.clearRect(0, 0, width, height);
+        const treeHeight = Math.min(height * .53, width * .72, 440);
+        const baseY = Math.min(height * .83, height - 50);
+        const centerX = width / 2;
+
+        const glow = ctx.createRadialGradient(centerX, baseY - treeHeight * .45, 0, centerX, baseY - treeHeight * .45, treeHeight * .76);
+        glow.addColorStop(0, "rgba(54, 133, 92, .13)");
+        glow.addColorStop(1, "rgba(54, 133, 92, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+
+        for (const particle of tree) {
+          const twinkle = .48 + .52 * Math.sin(frame * .035 + particle.phase);
+          ctx.globalAlpha = particle.garland ? .42 + twinkle * .58 : .3 + twinkle * .64;
+          ctx.fillStyle = particle.color;
+          ctx.shadowColor = particle.color;
+          ctx.shadowBlur = particle.garland ? 8 * twinkle : 3;
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, particle.size * (particle.garland ? .7 + twinkle * .45 : 1), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = "#624a35";
+        ctx.globalAlpha = .8;
+        ctx.fillRect(centerX - 10, baseY - 5, 20, 31);
+        ctx.globalAlpha = 1;
+        drawStar(centerX, baseY - treeHeight - 3, 12, Math.sin(frame * .01) * .12);
+
+        for (const flake of snow) {
+          flake.y += flake.speed * (reduceMotion ? .25 : 1);
+          flake.x += flake.drift + Math.sin(frame * .012 + flake.y * .01) * .2;
+          if (flake.y > height + 5) { flake.y = -5; flake.x = random(0, width); }
+          if (flake.x < -5) flake.x = width + 5;
+          if (flake.x > width + 5) flake.x = -5;
+          ctx.globalAlpha = flake.alpha;
+          ctx.fillStyle = "#eff6f0";
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        sparks = sparks.filter(spark => spark.life > 0);
+        for (const spark of sparks) {
+          spark.x += spark.dx;
+          spark.y += spark.dy;
+          spark.dy += .018;
+          spark.life -= 1;
+          ctx.globalAlpha = Math.max(0, spark.life / 55);
+          ctx.fillStyle = spark.color;
+          ctx.shadowColor = spark.color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(spark.x, spark.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+        requestAnimationFrame(animate);
+      }
+
+      function sparkle(event) {
+        const x = event.clientX ?? width / 2;
+        const y = event.clientY ?? height / 2;
+        for (let i = 0; i < 34; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = random(.5, 3.2);
+          sparks.push({
+            x, y,
+            dx: Math.cos(angle) * speed,
+            dy: Math.sin(angle) * speed,
+            life: random(28, 55),
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      window.addEventListener("resize", resize);
+      canvas.addEventListener("pointerdown", sparkle);
+      resize();
+      animate();
+    })();
+  </script>
+</body>
+</html>
