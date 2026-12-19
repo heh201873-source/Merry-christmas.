@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070c1b">
-  <meta name="description" content="一份只想送给你的圣诞星光。">
+  <meta name="theme-color" content="#07030d">
+  <meta name="description" content="愿你牵挂的人，这个冬天都好。送给你一场粉色星光的圣诞奇迹。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="给特别的你 · 圣诞快乐">
-  <meta property="og:description" content="这一树星光，只想送给你。">
+  <meta property="og:title" content="Merry Christmas · 给特别的你">
+  <meta property="og:description" content="愿这个冬天的温柔，也有一份属于你。">
   <meta property="og:locale" content="zh_CN">
-  <title>给特别的你 · 圣诞快乐</title>
+  <title>Merry Christmas · 给特别的你</title>
   <style>
     :root {
       color-scheme: dark;
       font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #070c1b;
-      color: #fff8ec;
+      background: #07030d;
+      color: #fff5fc;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -29,8 +29,9 @@
       min-height: 100svh;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 50% 59%, rgba(32, 83, 106, .28), transparent 36%),
-        radial-gradient(ellipse at 50% 100%, #121a35 0%, #090f22 44%, #060a16 100%);
+        radial-gradient(ellipse at 42% 52%, rgba(116, 22, 89, .22), transparent 40%),
+        radial-gradient(ellipse at 80% 56%, rgba(48, 17, 61, .2), transparent 35%),
+        #07030d;
     }
 
     canvas {
@@ -45,206 +46,232 @@
 
     canvas:active { cursor: grabbing; }
 
-    .vignette {
+    .code {
       position: fixed;
       z-index: 1;
-      inset: 0;
+      top: 50%;
+      left: clamp(18px, 5vw, 72px);
+      width: min(230px, 29vw);
+      transform: translateY(-50%);
+      color: rgba(255, 224, 248, .58);
+      font: 10px/1.9 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .03em;
+      text-shadow: 0 0 12px rgba(255, 77, 212, .25);
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 48%, transparent 36%, rgba(4, 7, 17, .46) 100%);
+      transition: opacity 1s ease;
     }
 
-    .hero {
-      position: relative;
+    .code-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 180, 239, .2);
+      color: #ffe4fa;
+      font-weight: 600;
+    }
+
+    .code-title span:last-child {
+      color: rgba(255, 208, 245, .45);
+      font-size: 8px;
+    }
+
+    .code-comment { color: rgba(255, 178, 232, .48); }
+    .code-line { white-space: nowrap; }
+    .code-line b { color: rgba(255, 144, 223, .86); font-weight: 400; }
+    .code-line i { color: #ffd3f2; font-style: normal; }
+
+    .message {
+      position: fixed;
       z-index: 2;
-      display: flex;
-      min-height: 100svh;
-      flex-direction: column;
-      align-items: center;
-      padding: clamp(35px, 7.5vh, 76px) 18px 112px;
-      text-align: center;
+      top: 50%;
+      left: 67%;
+      width: min(350px, 27vw);
+      transform: translate3d(22px, -46%, 0);
+      color: #fff4fc;
+      text-shadow: 0 0 24px rgba(255, 103, 210, .42);
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 1.5s ease, transform 1.5s cubic-bezier(.2, .75, .2, 1);
     }
 
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 17px;
-      color: #e8c994;
-      font-size: 10px;
-      letter-spacing: .34em;
-      text-transform: uppercase;
+    .message.visible {
+      transform: translate3d(0, -46%, 0);
+      opacity: 1;
     }
 
-    .eyebrow::before,
-    .eyebrow::after {
-      width: 22px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(232, 201, 148, .65));
-      content: "";
-    }
-
-    .eyebrow::after { transform: rotate(180deg); }
-
-    h1 {
-      margin: 0;
-      font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
-      font-size: clamp(35px, 7vw, 58px);
+    .message h1 {
+      margin: 0 0 18px;
+      color: #ffe5f7;
+      font-family: "Snell Roundhand", "Brush Script MT", cursive;
+      font-size: clamp(35px, 4vw, 58px);
       font-weight: 400;
-      letter-spacing: .14em;
-      line-height: 1.3;
-      text-indent: .14em;
-      text-shadow: 0 0 34px rgba(243, 204, 145, .2);
+      font-style: italic;
+      letter-spacing: .02em;
+      white-space: nowrap;
     }
 
-    h1 em {
-      color: #f5d9a8;
-      font-style: normal;
+    .message p {
+      margin: 0;
+      color: rgba(255, 241, 251, .88);
+      font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+      font-size: clamp(14px, 1.35vw, 17px);
+      letter-spacing: .13em;
+      line-height: 2.15;
     }
 
-    .subtitle {
-      margin: 13px 0 0;
-      color: rgba(242, 235, 222, .68);
-      font-size: 13px;
-      letter-spacing: .22em;
+    .message .english {
+      margin-top: 12px;
+      color: rgba(255, 205, 241, .76);
+      font-family: Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      letter-spacing: .01em;
+      line-height: 1.5;
     }
 
-    .gift-button {
+    .replay {
       position: fixed;
       z-index: 3;
-      bottom: max(42px, env(safe-area-inset-bottom));
+      bottom: max(28px, env(safe-area-inset-bottom));
       left: 50%;
       display: inline-flex;
-      min-height: 48px;
+      min-height: 44px;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 0 24px;
+      gap: 9px;
+      padding: 0 21px;
       transform: translateX(-50%);
-      border: 1px solid rgba(241, 210, 162, .46);
+      border: 1px solid rgba(255, 170, 231, .36);
       border-radius: 999px;
-      background: rgba(20, 25, 45, .68);
-      box-shadow: 0 0 32px rgba(226, 179, 115, .12), inset 0 0 16px rgba(255, 255, 255, .035);
-      color: #f8e6c6;
+      background: rgba(27, 8, 29, .68);
+      box-shadow: 0 0 28px rgba(255, 71, 204, .13), inset 0 0 15px rgba(255, 255, 255, .035);
+      color: #ffe5f8;
       font: inherit;
-      font-size: 12px;
-      letter-spacing: .14em;
-      white-space: nowrap;
+      font-size: 11px;
+      letter-spacing: .16em;
       pointer-events: auto;
       cursor: pointer;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+      transition: border-color .25s ease, box-shadow .25s ease;
     }
 
-    .gift-button:hover,
-    .gift-button:focus-visible {
-      border-color: rgba(255, 223, 170, .85);
-      background: rgba(47, 42, 59, .82);
-      box-shadow: 0 0 42px rgba(244, 200, 136, .26), inset 0 0 18px rgba(255, 255, 255, .08);
+    .replay:hover,
+    .replay:focus-visible {
+      border-color: rgba(255, 205, 243, .8);
+      box-shadow: 0 0 36px rgba(255, 71, 204, .3);
       outline: none;
     }
 
-    .gift-button span {
-      color: #ffe4a9;
-      font-size: 16px;
-      text-shadow: 0 0 12px #ffd78b;
+    .replay span {
+      color: #ff9ee5;
+      font-size: 15px;
+      text-shadow: 0 0 12px #ff69d3;
     }
 
-    .letter {
+    .shade {
       position: fixed;
-      z-index: 2;
-      right: 20px;
-      bottom: max(104px, calc(env(safe-area-inset-bottom) + 104px));
-      left: 20px;
-      max-width: 440px;
-      margin: auto;
-      color: #fff0d6;
-      font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
-      font-size: clamp(15px, 4vw, 18px);
-      letter-spacing: .12em;
-      line-height: 1.8;
-      text-align: center;
-      text-shadow: 0 2px 18px rgba(5, 8, 20, .95), 0 0 24px rgba(252, 206, 145, .3);
-      opacity: 0;
-      transform: translateY(8px);
+      z-index: 1;
+      inset: 0;
       pointer-events: none;
-      transition: opacity .8s ease, transform .8s ease;
+      background: radial-gradient(ellipse at 48% 53%, transparent 28%, rgba(4, 1, 8, .38) 100%);
     }
 
-    .letter.visible {
-      opacity: 1;
-      transform: translateY(0);
+    @media (max-width: 760px) {
+      .code {
+        top: 22%;
+        left: 16px;
+        width: 170px;
+        transform: none;
+        font-size: 8px;
+        opacity: .8;
+      }
+
+      .message {
+        top: auto;
+        right: 18px;
+        bottom: max(89px, calc(env(safe-area-inset-bottom) + 89px));
+        left: 18px;
+        width: auto;
+        text-align: center;
+        transform: translate3d(0, 12px, 0);
+      }
+
+      .message.visible { transform: translate3d(0, 0, 0); }
+      .message h1 { margin-bottom: 6px; font-size: 36px; }
+      .message p { font-size: 13px; line-height: 1.85; }
+      .message .english { margin-top: 5px; font-size: 12px; }
+      .replay { bottom: max(20px, env(safe-area-inset-bottom)); }
     }
 
-    .signature {
-      display: block;
-      margin-top: 5px;
-      color: rgba(244, 215, 173, .76);
-      font-family: "Avenir Next", "PingFang SC", sans-serif;
-      font-size: 10px;
-      letter-spacing: .3em;
-    }
-
-    @media (max-height: 650px) {
-      .hero { padding-top: 22px; }
-      .eyebrow { margin-bottom: 8px; }
-      h1 { font-size: clamp(30px, 6vw, 42px); }
-      .subtitle { margin-top: 7px; }
-      .gift-button { bottom: max(20px, env(safe-area-inset-bottom)); }
-      .letter { bottom: max(78px, calc(env(safe-area-inset-bottom) + 78px)); }
+    @media (max-height: 620px) and (min-width: 761px) {
+      .message h1 { margin-bottom: 8px; font-size: 38px; }
+      .message p { font-size: 13px; line-height: 1.8; }
+      .message .english { margin-top: 7px; }
+      .replay { bottom: 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; }
-      .gift-button, .letter { transition-duration: .01ms; }
+      .message, .code, .replay { transition-duration: .01ms; }
     }
   </style>
 </head>
 <body>
-  <canvas id="scene" aria-label="可旋转的立体粒子圣诞树，周围飘落着雪花"></canvas>
-  <div class="vignette"></div>
-  <main class="hero">
-    <p class="eyebrow">A Christmas gift for you</p>
-    <h1>你是冬日里<br><em>最亮的星</em></h1>
-    <p class="subtitle">这一树星光，只想送给你</p>
+  <canvas id="scene" aria-label="粉紫色立体粒子星门逐渐汇聚成圣诞树"></canvas>
+  <div class="shade"></div>
+  <aside class="code" aria-hidden="true">
+    <div class="code-title"><span>noel.js</span><span id="clock">00.0 s</span></div>
+    <div class="code-comment" id="code-comment">// 穿越星门</div>
+    <div class="code-line"><b>01</b> const portal = <i>crossGate</i>(t);</div>
+    <div class="code-line"><b>02</b> const gift = <i>openGift</i>(t);</div>
+    <div class="code-line"><b>03</b> const pine = <i>formTree</i>(t);</div>
+    <div class="code-line"><b>04</b> const flakes = <i>unwrapGift</i>(t);</div>
+    <div class="code-line"><b>05</b> const heart = <i>lightHeart</i>(t);</div>
+  </aside>
+  <main class="message" id="message">
+    <h1>Merry Christmas</h1>
+    <p>愿你牵挂的人，这个冬天都好。<br>替他们许愿的时候，<br>记得给自己也留一个。</p>
+    <p class="english">May this winter be kind to you, too.</p>
   </main>
-  <p class="letter" id="letter" aria-live="polite">
-    圣诞快乐。遇见你，是这个冬天最温柔的惊喜。
-    <span class="signature">WITH A LITTLE CHRISTMAS MAGIC</span>
-  </p>
-  <button class="gift-button" id="gift" type="button">
-    收下这份星光 <span aria-hidden="true">✦</span>
-  </button>
+  <button class="replay" id="replay" type="button"><span aria-hidden="true">✦</span> 再看一次这场星光</button>
   <script>
     (() => {
       const canvas = document.querySelector("#scene");
       const ctx = canvas.getContext("2d", { alpha: false });
-      const gift = document.querySelector("#gift");
-      const letter = document.querySelector("#letter");
+      const message = document.querySelector("#message");
+      const replay = document.querySelector("#replay");
+      const clock = document.querySelector("#clock");
+      const codeComment = document.querySelector("#code-comment");
       const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const palette = ["#ffe6b0", "#fff4d9", "#f2c58f", "#ffc9be", "#d0f7df"];
+      const pinks = ["#ff72d8", "#ff9be8", "#ffd9f5", "#fff4fb", "#e95fc2", "#ffc1ed"];
       let width = 0;
       let height = 0;
       let dpr = 1;
+      let centerX = 0;
+      let centerY = 0;
       let treeHeight = 0;
-      let maxRadius = 0;
-      let body = [];
-      let lights = [];
-      let ornaments = [];
+      let treeRadius = 0;
+      let portalX = 0;
+      let portalY = 0;
+      let particles = [];
+      let shards = [];
       let snow = [];
       let stars = [];
-      let bursts = [];
-      let frame = 0;
-      let dragAngle = 0;
-      let dragTilt = 0;
+      let sparks = [];
+      let startTime = performance.now();
+      let rotationOffset = 0;
       let dragging = false;
-      let pointerStart = null;
+      let lastPointer = null;
       let pointerMoved = false;
-      let pointerX = 0;
-      let pointerY = 0;
+      let animationFrame = 0;
 
       const random = (min, max) => min + Math.random() * (max - min);
+      const clamp = value => Math.max(0, Math.min(1, value));
+      const smooth = value => {
+        const t = clamp(value);
+        return t * t * (3 - 2 * t);
+      };
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -253,293 +280,417 @@
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        treeHeight = Math.min(height * .49, width * .88, 510);
-        maxRadius = treeHeight * .39;
 
+        const mobile = width <= 760;
+        centerX = mobile ? width * .5 : width * .42;
+        centerY = mobile ? height * .44 : height * .54;
+        treeHeight = mobile
+          ? Math.min(height * .47, width * .92, 430)
+          : Math.min(height * .55, width * .4, 570);
+        treeRadius = treeHeight * .42;
+        portalX = Math.min(treeHeight * .92, width * (mobile ? .43 : .34));
+        portalY = Math.min(treeHeight * .3, height * (mobile ? .17 : .22));
+
+        particles = [];
         const density = Math.min(1, width / 390);
-        body = [];
-        for (let i = 0, count = Math.round(1450 * density); i < count; i++) {
+        const particleCount = Math.round(1500 * density);
+        for (let i = 0; i < particleCount; i++) {
           const progress = random(.025, .99);
           const angle = random(0, Math.PI * 2);
-          const radius = maxRadius * progress * Math.sqrt(Math.random());
-          body.push({
+          const radius = treeRadius * progress * Math.sqrt(Math.random());
+          const ring = Math.floor(Math.random() * 3);
+          const ringScale = [.72, .88, 1.03][ring];
+          const sourceAngle = random(0, Math.PI * 2);
+          const sourceRadius = ringScale * random(.91, 1.04);
+          particles.push({
             x: Math.cos(angle) * radius,
             y: (progress - .5) * treeHeight,
-            z: Math.sin(angle) * radius * .78,
-            size: random(.7, 1.9),
+            z: Math.sin(angle) * radius * .72,
+            sx: Math.cos(sourceAngle) * portalX * sourceRadius,
+            sy: Math.sin(sourceAngle) * portalY * sourceRadius,
+            sz: random(-22, 22),
+            size: random(.65, 1.9),
             phase: random(0, Math.PI * 2),
-            color: progress > .72 && Math.random() < .18 ? "#9de8ba" : "#4eac85",
-            glow: false
+            color: pinks[Math.floor(Math.random() * pinks.length)],
+            glow: Math.random() < .13
           });
         }
 
-        lights = [];
-        const lightCount = Math.round(490 * density);
-        for (let i = 0; i < lightCount; i++) {
-          const progress = .045 + i / lightCount * .92;
-          const angle = progress * Math.PI * 15.5;
-          const radius = maxRadius * progress * .94;
-          lights.push({
+        shards = [];
+        for (let i = 0; i < Math.round(310 * density); i++) {
+          const progress = random(.08, .98);
+          const angle = random(0, Math.PI * 2);
+          const radius = treeRadius * progress * random(.78, 1.02);
+          const sourceAngle = random(0, Math.PI * 2);
+          const sourceRadius = random(.7, 1.1);
+          shards.push({
             x: Math.cos(angle) * radius,
             y: (progress - .5) * treeHeight,
-            z: Math.sin(angle) * radius * .78,
-            size: random(1.1, 2.7),
+            z: Math.sin(angle) * radius * .72,
+            sx: Math.cos(sourceAngle) * portalX * sourceRadius,
+            sy: Math.sin(sourceAngle) * portalY * sourceRadius,
+            sz: random(-28, 28),
+            size: random(3, 10),
+            angle: random(0, Math.PI * 2),
             phase: random(0, Math.PI * 2),
-            color: palette[Math.floor(Math.random() * palette.length)],
-            glow: true
+            color: pinks[Math.floor(Math.random() * pinks.length)]
           });
         }
 
-        ornaments = [];
-        for (let i = 0; i < 10; i++) {
-          const progress = .22 + (i % 5) * .145 + random(-.025, .025);
-          const angle = i * 2.4 + .4;
-          const radius = maxRadius * progress * .9;
-          ornaments.push({
-            x: Math.cos(angle) * radius,
-            y: (progress - .5) * treeHeight,
-            z: Math.sin(angle) * radius * .78,
-            size: random(3, 5),
-            phase: random(0, Math.PI * 2),
-            color: i % 3 === 0 ? "#ffc8b4" : i % 2 === 0 ? "#ffe9b2" : "#b8e9d0",
-            glow: true,
-            ornament: true
-          });
-        }
-
-        snow = Array.from({ length: Math.round(width * height / 6100) }, () => ({
+        snow = Array.from({ length: Math.round(width * height / 7200) }, () => ({
           x: random(-width * .58, width * .58),
           y: random(-height, height),
-          z: random(-170, 170),
-          size: random(.55, 2.1),
-          speed: random(.32, 1.2),
-          drift: random(-.28, .28),
-          alpha: random(.2, .8)
+          z: random(-180, 180),
+          size: random(.5, 1.8),
+          speed: random(.25, .9),
+          drift: random(-.22, .22),
+          alpha: random(.18, .72)
         }));
-        stars = Array.from({ length: Math.round(width * height / 6300) }, () => ({
+        stars = Array.from({ length: Math.round(width * height / 5700) }, () => ({
           x: random(0, width),
           y: random(0, height),
-          size: random(.4, 1.45),
+          size: random(.35, 1.25),
           phase: random(0, Math.PI * 2)
         }));
       }
 
-      function project(point, angle, tilt, originX, originY, focal) {
-        const cosY = Math.cos(angle);
-        const sinY = Math.sin(angle);
-        const rotatedX = point.x * cosY - point.z * sinY;
-        const rotatedZ = point.x * sinY + point.z * cosY;
-        const cosX = Math.cos(tilt);
-        const sinX = Math.sin(tilt);
-        const rotatedY = point.y * cosX - rotatedZ * sinX;
-        const depth = point.y * sinX + rotatedZ * cosX;
-        const perspective = focal / (focal - depth);
+      function project(x, y, z, angle, focal) {
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const rx = x * cos - z * sin;
+        const rz = x * sin + z * cos;
+        const perspective = focal / (focal - rz);
         return {
-          x: originX + rotatedX * perspective,
-          y: originY + rotatedY * perspective,
-          z: depth,
+          x: centerX + rx * perspective,
+          y: centerY + y * perspective,
+          z: rz,
           scale: perspective
         };
       }
 
-      function drawStar(x, y, radius, rotation, alpha = 1) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rotation);
-        ctx.globalAlpha = alpha;
-        ctx.beginPath();
-        for (let i = 0; i < 10; i++) {
-          const r = i % 2 === 0 ? radius : radius * .4;
-          const angle = -Math.PI / 2 + i * Math.PI / 5;
-          const px = Math.cos(angle) * r;
-          const py = Math.sin(angle) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.shadowColor = "#ffe3a3";
-        ctx.shadowBlur = 24;
-        ctx.fillStyle = "#fff0c8";
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function burst(x, y, heart = false) {
-        const count = heart ? 150 : 48;
-        for (let i = 0; i < count; i++) {
-          const angle = (i / count) * Math.PI * 2;
-          const heartX = 16 * Math.pow(Math.sin(angle), 3);
-          const heartY = -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
-          const speed = heart ? random(2.4, 4.5) : random(.8, 4.4);
-          const length = heart ? Math.hypot(heartX, heartY) / 17 : 1;
-          const direction = heart ? Math.atan2(heartY, heartX) : angle;
-          bursts.push({
-            x, y,
-            vx: Math.cos(direction) * speed * length,
-            vy: Math.sin(direction) * speed * length,
-            life: random(42, 78),
-            color: palette[Math.floor(Math.random() * palette.length)],
-            size: random(1.2, 3.2)
-          });
-        }
-      }
-
-      function draw() {
-        frame += 1;
-        ctx.fillStyle = "#080d1b";
+      function drawBackground(time) {
+        ctx.fillStyle = "#08030d";
         ctx.fillRect(0, 0, width, height);
-
-        const glow = ctx.createRadialGradient(width / 2, height * .59, 0, width / 2, height * .59, treeHeight * .92);
-        glow.addColorStop(0, "rgba(57, 145, 127, .19)");
-        glow.addColorStop(.48, "rgba(46, 85, 125, .10)");
-        glow.addColorStop(1, "rgba(8, 13, 27, 0)");
-        ctx.fillStyle = glow;
+        const haze = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, Math.max(width, height) * .62);
+        haze.addColorStop(0, "rgba(110, 22, 82, .22)");
+        haze.addColorStop(.45, "rgba(48, 14, 53, .13)");
+        haze.addColorStop(1, "rgba(8, 3, 13, 0)");
+        ctx.fillStyle = haze;
         ctx.fillRect(0, 0, width, height);
 
         for (const star of stars) {
-          const twinkle = .32 + .68 * (.5 + .5 * Math.sin(frame * .025 + star.phase));
+          const twinkle = .25 + .75 * (.5 + .5 * Math.sin(time * .0018 + star.phase));
           ctx.globalAlpha = twinkle;
-          ctx.fillStyle = "#e9e9f6";
+          ctx.fillStyle = "#fff2fb";
           ctx.beginPath();
           ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
+      }
 
-        const baseY = Math.min(height * .82, height - 46);
-        const originX = width / 2;
-        const originY = baseY - treeHeight * .5;
-        const focal = treeHeight * 2.45;
-        const autoRotation = frame * (reduceMotion ? .00045 : .0032);
-        const angle = autoRotation + dragAngle;
-        const tilt = -.08 + dragTilt + (pointerY ? (pointerY / height - .5) * -.08 : 0);
+      function drawShard(x, y, size, angle, color, alpha, time) {
+        const shimmer = .72 + .28 * Math.sin(time * .004 + angle);
+        const cs = Math.cos(angle);
+        const sn = Math.sin(angle);
+        const points = [
+          [0, -size * 1.8],
+          [size * .72, -size * .05],
+          [size * .18, size * 1.25],
+          [-size * .66, size * .2]
+        ].map(([px, py]) => [x + px * cs - py * sn, y + px * sn + py * cs]);
 
-        const ground = ctx.createRadialGradient(originX, baseY + 9, 0, originX, baseY + 9, maxRadius * 1.55);
-        ground.addColorStop(0, "rgba(240, 197, 138, .22)");
-        ground.addColorStop(.36, "rgba(112, 205, 176, .08)");
-        ground.addColorStop(1, "rgba(112, 205, 176, 0)");
-        ctx.fillStyle = ground;
+        ctx.globalAlpha = alpha * shimmer;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = size > 5 ? 13 : 7;
+        ctx.fillStyle = color;
         ctx.beginPath();
-        ctx.ellipse(originX, baseY + 9, maxRadius * 1.5, 19, 0, 0, Math.PI * 2);
+        ctx.moveTo(points[0][0], points[0][1]);
+        ctx.lineTo(points[1][0], points[1][1]);
+        ctx.lineTo(points[2][0], points[2][1]);
+        ctx.lineTo(points[3][0], points[3][1]);
+        ctx.closePath();
         ctx.fill();
+        ctx.globalAlpha = alpha * .65;
+        ctx.strokeStyle = "#fff2fc";
+        ctx.lineWidth = .65;
+        ctx.beginPath();
+        ctx.moveTo(points[0][0], points[0][1]);
+        ctx.lineTo(points[2][0], points[2][1]);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
 
+      function drawPortal(time, alpha) {
+        if (alpha <= 0) return;
+        const wobble = Math.sin(time * .0007) * .025;
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.lineCap = "round";
+
+        for (let ring = 0; ring < 3; ring++) {
+          const scale = 1 - ring * .19;
+          const rotation = (ring - 1) * .012 + time * .00012 * (ring % 2 ? -1 : 1);
+          ctx.globalAlpha = alpha * (ring === 1 ? .74 : .53);
+          ctx.strokeStyle = ring === 1 ? "#fff0fc" : "#ff72dc";
+          ctx.lineWidth = ring === 1 ? 1.6 : 2.7 - ring * .4;
+          ctx.shadowColor = "#ff47d2";
+          ctx.shadowBlur = ring === 1 ? 15 : 27;
+          ctx.beginPath();
+          ctx.ellipse(centerX, centerY, portalX * scale, portalY * scale * (1 + wobble), rotation, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < 13; i++) {
+          const angle = time * .00024 + i * Math.PI * 2 / 13;
+          const length = .3 + (i % 3) * .14;
+          ctx.globalAlpha = alpha * (.5 + .3 * Math.sin(time * .003 + i));
+          ctx.lineWidth = i % 4 === 0 ? 4 : 1.6;
+          ctx.strokeStyle = i % 3 === 0 ? "#fff2fc" : "#ff9ce8";
+          ctx.shadowBlur = 16;
+          ctx.beginPath();
+          ctx.ellipse(
+            centerX, centerY, portalX * (.86 + (i % 2) * .14), portalY * (.86 + (i % 3) * .07),
+            0, angle, angle + length
+          );
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < 54; i++) {
+          const angle = i / 54 * Math.PI * 2 + time * .0001;
+          const radius = .87 + .16 * Math.sin(i * 7.3 + time * .001);
+          const x = centerX + Math.cos(angle) * portalX * radius;
+          const y = centerY + Math.sin(angle) * portalY * radius;
+          const size = 3 + (i % 5) * 1.35;
+          drawShard(x, y, size, angle + Math.PI / 2, pinks[i % pinks.length], alpha * (.48 + .45 * Math.sin(time * .002 + i)), time);
+        }
+
+        const pulse = 1 + .16 * Math.sin(time * .003);
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = "#ff73de";
+        ctx.shadowBlur = 33;
+        ctx.fillStyle = "#fff2fc";
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY - 24 * pulse);
+        ctx.lineTo(centerX + 13 * pulse, centerY);
+        ctx.lineTo(centerX, centerY + 27 * pulse);
+        ctx.lineTo(centerX - 13 * pulse, centerY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+      }
+
+      function drawHeart(x, y, scale, time, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = "#ff83df";
+        ctx.shadowBlur = 24;
+        ctx.fillStyle = "#fff0fb";
+        ctx.beginPath();
+        ctx.moveTo(0, 8);
+        ctx.bezierCurveTo(-3, 4, -15, -3, -15, -11);
+        ctx.bezierCurveTo(-15, -20, -3, -20, 0, -11);
+        ctx.bezierCurveTo(3, -20, 15, -20, 15, -11);
+        ctx.bezierCurveTo(15, -3, 3, 4, 0, 8);
+        ctx.fill();
+        ctx.restore();
+        ctx.shadowBlur = 0;
+      }
+
+      function getTransition(elapsed) {
+        return smooth((elapsed - 2.65) / 3.75);
+      }
+
+      function drawTree(time, elapsed, assemble) {
+        const focal = treeHeight * 2.4;
+        const rotation = time * .00017 + rotationOffset;
         const rendered = [];
-        for (const particle of body) {
-          const projected = project(particle, angle, tilt, originX, originY, focal);
-          rendered.push({ particle, projected });
+
+        for (const particle of particles) {
+          const swirl = (1 - assemble) * Math.sin(assemble * Math.PI * 4 + particle.phase) * treeHeight * .09;
+          const x = particle.sx + (particle.x - particle.sx) * assemble + Math.cos(particle.phase + assemble * 9) * swirl;
+          const y = particle.sy + (particle.y - particle.sy) * assemble + Math.sin(particle.phase + assemble * 9) * swirl * .55;
+          const z = particle.sz + (particle.z - particle.sz) * assemble;
+          rendered.push({ particle, point: project(x, y, z, rotation, focal), kind: "dust" });
         }
-        for (const particle of lights) {
-          const projected = project(particle, angle, tilt, originX, originY, focal);
-          rendered.push({ particle, projected });
+        for (const shard of shards) {
+          const swirl = (1 - assemble) * Math.sin(assemble * Math.PI * 4 + shard.phase) * treeHeight * .12;
+          const x = shard.sx + (shard.x - shard.sx) * assemble + Math.cos(shard.phase + assemble * 8) * swirl;
+          const y = shard.sy + (shard.y - shard.sy) * assemble + Math.sin(shard.phase + assemble * 8) * swirl * .6;
+          const z = shard.sz + (shard.z - shard.sz) * assemble;
+          rendered.push({ particle: shard, point: project(x, y, z, rotation, focal), kind: "shard" });
         }
-        for (const particle of ornaments) {
-          const projected = project(particle, angle, tilt, originX, originY, focal);
-          rendered.push({ particle, projected });
-        }
-        rendered.sort((a, b) => a.projected.z - b.projected.z);
+        rendered.sort((a, b) => a.point.z - b.point.z);
 
         for (const item of rendered) {
-          const { particle, projected } = item;
-          const twinkle = .48 + .52 * Math.sin(frame * .045 + particle.phase);
-          const radius = particle.size * projected.scale * (particle.ornament ? 1 : particle.glow ? .72 + twinkle * .48 : 1);
-          ctx.globalAlpha = particle.glow ? .58 + twinkle * .42 : .26 + twinkle * .52;
+          const { particle, point } = item;
+          const brightness = .42 + .58 * (.5 + .5 * Math.sin(time * .004 + particle.phase));
+          const settling = .55 + assemble * .45;
+          if (item.kind === "shard") {
+            drawShard(
+              point.x, point.y, particle.size * point.scale * (1 - assemble * .12),
+              particle.angle + time * .0008 * (1 - assemble * .45),
+              particle.color, (.42 + assemble * .55) * brightness, time
+            );
+            continue;
+          }
+          ctx.globalAlpha = (.22 + .62 * brightness) * settling;
           ctx.fillStyle = particle.color;
           if (particle.glow) {
             ctx.shadowColor = particle.color;
-            ctx.shadowBlur = particle.ornament ? 16 : 7 + twinkle * 7;
+            ctx.shadowBlur = 7 + brightness * 11;
           } else {
             ctx.shadowBlur = 0;
           }
           ctx.beginPath();
-          ctx.arc(projected.x, projected.y, radius, 0, Math.PI * 2);
+          ctx.arc(point.x, point.y, particle.size * point.scale * (1 + brightness * .28), 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
 
-        const treeTop = project({ x: 0, y: -treeHeight * .52, z: 0 }, angle, tilt, originX, originY, focal);
-        const starPulse = 1 + Math.sin(frame * .055) * .12;
-        drawStar(treeTop.x, treeTop.y - 5, 13 * starPulse, frame * .006, .95);
+        const top = project(0, -treeHeight * .53, 0, rotation, focal);
+        const heartScale = .9 + .12 * Math.sin(time * .004);
+        drawHeart(top.x, top.y - 7, heartScale, time, assemble);
 
+        if (assemble > .62) {
+          const spiralAlpha = clamp((assemble - .62) / .3);
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          for (let i = 0; i < 210; i++) {
+            const progress = i / 210;
+            const angle = progress * Math.PI * 15 + time * .0004;
+            const radius = treeRadius * progress * .94;
+            const point = project(Math.cos(angle) * radius, (progress - .5) * treeHeight, Math.sin(angle) * radius * .72, rotation, focal);
+            const shine = .35 + .65 * (.5 + .5 * Math.sin(time * .005 + i * .12));
+            ctx.globalAlpha = spiralAlpha * shine;
+            ctx.fillStyle = i % 7 === 0 ? "#fff5fd" : "#ff9ce8";
+            ctx.shadowColor = "#ff70da";
+            ctx.shadowBlur = 9;
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, i % 7 === 0 ? 2 : 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+          ctx.globalAlpha = 1;
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      function drawSnow(time, focal) {
         for (const flake of snow) {
-          flake.y += flake.speed * (reduceMotion ? .25 : 1);
-          flake.x += flake.drift + Math.sin(frame * .012 + flake.y * .01) * .17;
-          if (flake.y > height * .7) {
-            flake.y = -height * .5;
+          flake.y += flake.speed * (reduceMotion ? .3 : 1);
+          flake.x += flake.drift + Math.sin(time * .0007 + flake.y * .01) * .12;
+          if (flake.y > height * .85) {
+            flake.y = -height * .6;
             flake.x = random(-width * .58, width * .58);
           }
           const perspective = focal / (focal - flake.z);
           ctx.globalAlpha = flake.alpha;
-          ctx.fillStyle = "#edf4ff";
+          ctx.fillStyle = "#fff0fb";
           ctx.beginPath();
-          ctx.arc(originX + flake.x * perspective, originY + flake.y * perspective, flake.size * perspective, 0, Math.PI * 2);
+          ctx.arc(centerX + flake.x * perspective, centerY + flake.y * perspective, flake.size * perspective, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
+      }
 
-        bursts = bursts.filter(particle => particle.life > 0);
-        for (const particle of bursts) {
-          particle.x += particle.vx;
-          particle.y += particle.vy;
-          particle.vx *= .986;
-          particle.vy = particle.vy * .986 + .012;
-          particle.life -= 1;
-          ctx.globalAlpha = Math.min(1, particle.life / 24);
-          ctx.fillStyle = particle.color;
-          ctx.shadowColor = particle.color;
-          ctx.shadowBlur = 12;
+      function drawSparks() {
+        sparks = sparks.filter(spark => spark.life > 0);
+        for (const spark of sparks) {
+          spark.x += spark.vx;
+          spark.y += spark.vy;
+          spark.vx *= .986;
+          spark.vy = spark.vy * .986 + .008;
+          spark.life -= 1;
+          ctx.globalAlpha = Math.min(1, spark.life / 24);
+          ctx.fillStyle = spark.color;
+          ctx.shadowColor = spark.color;
+          ctx.shadowBlur = 13;
           ctx.beginPath();
-          ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          ctx.arc(spark.x, spark.y, spark.size, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
-        requestAnimationFrame(draw);
+      }
+
+      function addBurst(x, y) {
+        for (let i = 0; i < 70; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = random(.6, 4);
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: random(30, 70),
+            size: random(1, 3),
+            color: pinks[Math.floor(Math.random() * pinks.length)]
+          });
+        }
+      }
+
+      function animate(now) {
+        const elapsed = (now - startTime) / 1000;
+        const assemble = getTransition(elapsed);
+        const portalAlpha = 1 - smooth((elapsed - 2.5) / 2.3);
+        const focal = treeHeight * 2.4;
+
+        clock.textContent = `${elapsed.toFixed(1)} s`;
+        codeComment.textContent = elapsed < 2.7
+          ? "// 穿越星门"
+          : elapsed < 6.4
+            ? "// 把星光，拼成一棵树"
+            : "// 愿这个冬天温柔以待";
+        message.classList.toggle("visible", assemble > .98);
+
+        drawBackground(now);
+        drawPortal(now, portalAlpha);
+        drawTree(now, elapsed, assemble);
+        drawSnow(now, focal);
+        drawSparks();
+        animationFrame = requestAnimationFrame(animate);
       }
 
       canvas.addEventListener("pointerdown", event => {
         dragging = true;
         pointerMoved = false;
-        pointerStart = { x: event.clientX, y: event.clientY };
-        pointerX = event.clientX - width / 2;
-        pointerY = event.clientY;
+        lastPointer = { x: event.clientX, y: event.clientY };
         canvas.setPointerCapture(event.pointerId);
       });
 
       canvas.addEventListener("pointermove", event => {
-        pointerX = event.clientX - width / 2;
-        pointerY = event.clientY;
-        if (!dragging || !pointerStart) return;
-        const dx = event.clientX - pointerStart.x;
-        const dy = event.clientY - pointerStart.y;
+        if (!dragging || !lastPointer) return;
+        const dx = event.clientX - lastPointer.x;
+        const dy = event.clientY - lastPointer.y;
         if (Math.abs(dx) + Math.abs(dy) > 4) pointerMoved = true;
-        dragAngle += dx * .008;
-        dragTilt = Math.max(-.24, Math.min(.24, dragTilt + dy * .001));
-        pointerStart = { x: event.clientX, y: event.clientY };
+        rotationOffset += dx * .006;
+        lastPointer = { x: event.clientX, y: event.clientY };
       });
 
       function releasePointer(event) {
         if (!dragging) return;
         dragging = false;
-        if (!pointerMoved) burst(event.clientX, event.clientY);
-        pointerStart = null;
+        if (!pointerMoved) addBurst(event.clientX, event.clientY);
+        lastPointer = null;
       }
 
       canvas.addEventListener("pointerup", releasePointer);
-      canvas.addEventListener("pointercancel", () => { dragging = false; pointerStart = null; });
-
-      gift.addEventListener("click", () => {
-        letter.classList.add("visible");
-        gift.innerHTML = '这份星光，送给你 <span aria-hidden="true">♡</span>';
-        const centerX = width / 2;
-        const centerY = Math.min(height * .65, height - 100);
-        burst(centerX, centerY, true);
-        window.setTimeout(() => burst(centerX, centerY - 38, true), 180);
+      canvas.addEventListener("pointercancel", () => { dragging = false; lastPointer = null; });
+      replay.addEventListener("click", () => {
+        startTime = performance.now();
+        message.classList.remove("visible");
+        sparks = [];
+        addBurst(centerX, centerY);
       });
-
       window.addEventListener("resize", resize);
       resize();
-      draw();
+      animationFrame = requestAnimationFrame(animate);
     })();
   </script>
 </body>
